@@ -1,0 +1,47 @@
+/**
+ * Staff job board queue (/admin/content/job-board) on a phone: each posting
+ * becomes a stacked block, so the buttons are on screen instead of off to the
+ * right of a five-column table.
+ */
+@media (max-width: 47.99em) {
+  table.mh-job-board,
+  .mh-job-board tbody,
+  .mh-job-board tr,
+  .mh-job-board td {
+    display: block;
+    width: auto;
+  }
+
+  .mh-job-board thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .mh-job-board tr {
+    height: auto;
+    padding: 0.75rem 0;
+  }
+
+  .mh-job-board td {
+    height: auto;
+    padding: 0.2rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mh-job-board td:empty {
+    display: none;
+  }
+
+  .mh-job-board td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+
+  .mh-job-board td:last-child {
+    padding-top: 0.5rem;
+  }
+}

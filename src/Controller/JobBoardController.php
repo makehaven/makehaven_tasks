@@ -142,7 +142,7 @@ class JobBoardController extends ControllerBase {
         $d['pay'] ? 'Pay: ' . $d['pay'] : '',
         $d['when'] ? 'When: ' . $d['when'] : '',
       ]);
-      $title = Link::fromTextAndUrl($node->label(), $node->toUrl())->toString()
+      $opportunity = Link::fromTextAndUrl($node->label(), $node->toUrl())->toString()
         . '<br><small>' . Html::escape(implode(' · ', $summary)) . '</small>';
 
       $received = $this->dateFormatter->format($node->getCreatedTime(), 'short');
@@ -157,10 +157,10 @@ class JobBoardController extends ControllerBase {
       }
 
       $rows[] = [
-        ['data' => ['#markup' => $title]],
-        implode(' · ', array_filter([$d['organization'], $d['contact_name']])),
-        $received,
-        $slack,
+        ['data' => ['#markup' => $opportunity]],
+        ['data' => implode(' · ', array_filter([$d['organization'], $d['contact_name']])), 'data-label' => $this->t('From')],
+        ['data' => $received, 'data-label' => $this->t('Received')],
+        ['data' => $slack, 'data-label' => $this->t('Slack')],
         [
           'data' => [
             '#type' => 'container',
@@ -176,6 +176,8 @@ class JobBoardController extends ControllerBase {
       '#open' => $group !== 'declined',
       'table' => [
         '#type' => 'table',
+        '#attributes' => ['class' => ['mh-job-board']],
+        '#attached' => ['library' => ['makehaven_tasks/job_board']],
         '#header' => [$this->t('Opportunity'), $this->t('From'), $this->t('Received'), $this->t('Slack'), $this->t('Actions')],
         '#rows' => $rows,
         '#empty' => $empty,

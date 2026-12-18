@@ -5,3 +5,9 @@ task_actions:
       css/task-actions.css: {}
   js:
     js/task-priority.js: { attributes: { defer: true } }
+
+job_board:
+  version: VERSION
+  css:
+    component:
+      css/job-board.css: {}
